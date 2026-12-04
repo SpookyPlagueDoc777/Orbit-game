@@ -60,7 +60,7 @@ func _process(_delta: float) -> void:
 		timer.paused = Global.is_paused
 
 #events
-	if timer_years >= 1:
+	if timer_years == 1:
 		events_clock.start() #starts possibility of having events
 		
 

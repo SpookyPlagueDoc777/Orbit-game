@@ -55,9 +55,14 @@ grow_vertical = 2
 script = ExtResource("1_plf53")
 
 [node name="SpinIndicator" type="NinePatchRect" parent="." unique_id=2111783116]
-layout_mode = 0
-offset_right = 96.0
-offset_bottom = 96.0
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -97.0
+offset_top = 164.0
+offset_bottom = 260.0
+grow_horizontal = 0
 texture = ExtResource("2_vo2tu")
 patch_margin_left = 32
 patch_margin_top = 32
@@ -118,11 +123,15 @@ label_settings = SubResource("LabelSettings_duafg")
 horizontal_alignment = 1
 
 [node name="Energyindicator" type="NinePatchRect" parent="." unique_id=28399953]
-layout_mode = 0
-offset_left = 98.328
-offset_top = 0.03999996
-offset_right = 194.328
-offset_bottom = 96.04
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -196.0
+offset_top = 164.0
+offset_right = -99.0
+offset_bottom = 260.0
+grow_horizontal = 0
 texture = ExtResource("2_vo2tu")
 patch_margin_left = 32
 patch_margin_top = 32
@@ -569,7 +578,7 @@ offset_left = 196.0
 offset_right = -198.0
 offset_bottom = 96.0
 grow_horizontal = 2
-texture = ExtResource("4_bhxso")
+texture = ExtResource("2_vo2tu")
 patch_margin_left = 32
 patch_margin_top = 32
 patch_margin_right = 32

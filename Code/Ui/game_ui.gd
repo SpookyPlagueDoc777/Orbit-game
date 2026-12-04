@@ -12,6 +12,7 @@ var last_state: bool
 @onready var upgrade_all_button: Button = $Shop_ui/ShopMenu/ActualShop/SatellitesBuy/VBoxContainer/UpgradeAll/UpgradeAllButton
 @onready var save_button: Button = $save/PauseButton
 @onready var fast_forward_speed = 2
+@onready var shop_display_energy: Label = $Visuals/NinePatchRect/ShopDisplayEnergy
 
 # Camera reference for Screen Shake
 @export var camera_2d: Camera2D	
@@ -68,7 +69,6 @@ func _process(_delta: float) -> void:
 	if shop_menu.visible and is_instance_valid(upgrade_all_button):
 		upgrade_all_button.text = "UPGRADE ALL SATELLITES NOW FOR JUST " + str(Global.upgrade_all) + " ENERGY!"
 
-
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel") and not visible:
 		_close_shop()
@@ -81,7 +81,7 @@ func _on_button_pressed() -> void:
 	shop_menu.visible = true
 	shop_menu.scale = Vector2(0.85, 0.85)
 	shop_menu.modulate.a = 0.0
-	
+
 	var tween := create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tween.tween_property(shop_menu, "scale", Vector2.ONE, 0.25)
 	tween.tween_property(shop_menu, "modulate:a", 1.0, 0.2)
