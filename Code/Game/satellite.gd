@@ -12,10 +12,16 @@ const FONT = preload("uid://dr3nm75s2psu5")
 @export var orbitradius: float = 150.0
 @export var facesplanet: bool = false
 
+@export_category("Explosion")
+@export var explosion_radius: float = 60.0
+@export var explosion_damage: float = 1.0
+
+
 @export_category("Flash Effect Colors")
 @export var damage_flash_color: Color = Color(1.0, 0.2, 0.2, 1.0)
 @export var upgrade_flash_color: Color = Color(2.0, 1.8, 0.3, 1.0)
 @export var repair_flash_color: Color = Color(0.039, 0.969, 0.297, 1.0)
+@export var explosion_color: Color = Color(1.0, 0.55, 0.15, 1.0)
 
 @export_category("Satellite Energy & Production")
 @export var satenergyprod: int = 0
@@ -143,8 +149,10 @@ func update_position(delta: float = 0.0) -> void:
 	spin_satellite()
 
 func update_hp() -> void:
-	if health > 0.1:
+	if health > 0:
 		health -= 0.005
+	else:
+		destroy_satellite()
 
 func orbit_planet(delta: float) -> void:
 	if orbitradius <= 0.0:
@@ -196,6 +204,41 @@ func take_damage(amount: float) -> void:
 
 func destroy_satellite() -> void:
 	remove_from_group("SatelliteGroup")
+	#EZPLOSION LOGHIC = ORANGE CIRCLE KABOOM
+	var sat_pos := global_position #Exploding Satellite position (to create circle for kaboom)
+	for node in get_tree().get_nodes_in_group("SatelliteGroup"):
+		var external_sat := node as Satellite #ANYTHING THAT IS NEAR IS GOING TO TAKE DAMAGE (as a satellite)
+		if external_sat == null || external_sat == self || not external_sat.inorbit:
+			continue
+		if external_sat.global_position.distance_to(sat_pos) <= explosion_radius:
+			get_tree().create_timer(0.2).timeout.connect(external_sat.take_damage.bind(explosion_damage))
+	
+	#ORANGE CIRCLE (25% opacity since it's an explosion so it's uhhh seethrough. I think.)
+	var kaboom := Node2D.new()
+	kaboom.draw.connect(func() -> void:
+		kaboom.draw_circle(Vector2.ZERO, explosion_radius, Color(explosion_color, 0.25))
+	)
+	get_tree().current_scene.add_child(kaboom) #Adding orange to tree (just like irl)
+	kaboom.global_position = sat_pos
+	kaboom.scale = Vector2(0.1, 0.1)
+	
+	#SOUND explosion
+	var explosion_sound := AudioStreamPlayer2D.new()
+	explosion_sound.stream = preload("res://Audio/SFX/explosion.wav")
+	get_tree().current_scene.add_child(explosion_sound)
+	explosion_sound.global_position = sat_pos
+	explosion_sound.play()
+	explosion_sound.finished.connect(explosion_sound.queue_free)
+	
+	#ANIMASHIUN (replacable with actual sprite and not a orange ball)
+	var kaboom_sequence := kaboom.create_tween().set_parallel(true)
+	kaboom_sequence.tween_property(kaboom, "scale", Vector2.ONE, 0.25).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT) #BIG CIRCLE ENLARGE
+	kaboom_sequence.tween_property(kaboom, "modulate:a", 0.0, 0.35) #Fade out circle
+	kaboom_sequence.finished.connect(kaboom.queue_free) #Removing Kabom
+	
+	
+	
+	
 	if Global.has_signal("updatelist"):
 		Global.updatelist.emit()
 		

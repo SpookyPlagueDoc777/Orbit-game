@@ -93,6 +93,8 @@ func check_timer_limit_reached() -> void:
 		check_quota_reached()
 
 func check_quota_reached() -> void:
+	var tmp = Engine.time_scale
+	Engine.time_scale = 0.3
 	if check_quota():
 		Global.quota = snappedf(randf_range(Global.quota + 0.1, (Global.quota + 0.1) * 3.0), 0.001)
 		game_won.text = "Quota Reached!\nNew Quota: " + str(snappedf(Global.quota, 0.0001))
@@ -123,7 +125,7 @@ func check_quota_reached() -> void:
 		timer_years = 0
 		timer_centuries = 0
 		
-	Engine.time_scale = 0.1
+	Engine.time_scale = tmp
 
 func _pop_banner(label_node: Label) -> void:
 	label_node.visible = true
@@ -134,11 +136,9 @@ func _pop_banner(label_node: Label) -> void:
 	tw.tween_property(label_node, "modulate:a", 1.0, 0.3)
 
 func _on_game_won_timer_timeout() -> void:
-	Engine.time_scale = 1.0
 	_fade_out_banner(game_won)
 
 func _on_game_over_timer_timeout() -> void:
-	Engine.time_scale = 1.0
 	if is_instance_valid(satellites):
 		for child in satellites.get_children():
 			child.queue_free()
