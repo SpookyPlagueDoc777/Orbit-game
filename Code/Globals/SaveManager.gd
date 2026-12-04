@@ -3,44 +3,65 @@ extends Node
 # SaveManager - Autoload singleton
 # ---------------------------------------------------------------------------
 
-const SAVE_PATH := "user://savegame.cfg"
+const SAVE_PATH := "user://save_game.dat"
 
 signal save_completed
 signal load_completed(success: bool)
 
-var config := ConfigFile.new()
-
 func save_game(satellites_parent: Node = null, main_scene: Node = null) -> void:
+	var save_file = FileAccess.open("user://save_game.dat", FileAccess.WRITE)
+	if save_file == null:
+		push_error("Could not open save file for reading.")
+		return
+		
 	if satellites_parent == null:
 		satellites_parent = _get_satellites_parent()
 	if main_scene == null:
 		main_scene = get_tree().current_scene
 
 	# --- Global (meta) progress ---
-	config.set_value("global", "spin_speed", Global.spin_speed)
-	config.set_value("global", "energy", Global.energy)
-	config.set_value("global", "time_limit_c", Global.time_limit_c)
-	config.set_value("global", "time_limit_y", Global.time_limit_y)
-	config.set_value("global", "time_limit_d", Global.time_limit_d)
-	config.set_value("global", "quota", Global.quota)
-	config.set_value("global", "upgrade_all", Global.upgrade_all)
+	save_file.store_var(Global.spin_speed)
+	save_file.store_var(Global.energy)
+	save_file.store_var(Global.time_limit_c)
+	save_file.store_var(Global.time_limit_y)
+	save_file.store_var(Global.time_limit_d)
+	save_file.store_var(Global.quota)
+	save_file.store_var(Global.upgrade_all)
 
 	# --- Workshop / Global Upgrades (Add any global upgrade tracking here) ---
 	if "upgrades_list" in Global:
-		config.set_value("upgrades", "purchased", Global.upgrades_list)
+		save_file.store_var(Global.upgrades_list)
 	if "tech_level" in Global:
-		config.set_value("upgrades", "tech_level", Global.tech_level)
+		save_file.store_var(Global.tech_level)
 
 	# --- Playtime ---
 	if main_scene:
-		config.set_value("timer", "days", main_scene.TimerDays)
-		config.set_value("timer", "years", main_scene.TimerYears)
-		config.set_value("timer", "centuries", main_scene.TimerCenturies)
+		#print("Ciao sono qui")
+		save_file.store_var(main_scene.TimerDays)
+		save_file.store_var(main_scene.TimerYears)
+		save_file.store_var(main_scene.TimerCenturies)
 
 	# --- Active satellites ---
+	
 	var satellites: Array = get_tree().get_nodes_in_group("SatelliteGroup")
 	var satellite_data: Array = []
 	for sat in satellites:
+		"""
+		print("Save: " + sat.scene_file_path)
+		print("Save: " + sat.satellitename)
+		print("Save: " + sat.satellitetype)
+		print("Save: " + str(sat.health))
+		print("Save: " + str(sat.orbitradius))
+		print("Save: " + str(sat.facesplanet))
+		print("Save: " + str(sat.baseangle))
+		print("Save: " + str(sat.satenergyprod))
+		print("Save: " + str(sat.satenergylaunch))
+		print("Save: " + str(sat.satspinprod))
+		print("Save: " + str(sat.orbitspeed))
+		print("Save: " + str(sat.launchanimation))
+		print("Save: " + str(sat.upgrade))
+		"""
+		
 		satellite_data.append({
 			"scene_path": sat.scene_file_path, 
 			"satellitename": sat.satellitename,
@@ -58,56 +79,58 @@ func save_game(satellites_parent: Node = null, main_scene: Node = null) -> void:
 			# Store optional custom upgrade arrays or levels per satellite
 			"upgrade_level": sat.get("upgrade_level") if "upgrade_level" in sat else 0,
 		})
-	config.set_value("satellites", "list", satellite_data)
 
-	var err := config.save(SAVE_PATH)
-	if err == OK:
-		print("Game saved to ", SAVE_PATH)
-	else:
-		push_error("Failed to save game: %s" % err)
+	save_file.store_var(satellite_data)
+	#print("Game saved to ", SAVE_PATH)
+	save_file.close()
 	save_completed.emit()
 
 
 func load_game(satellites_parent: Node = null, main_scene: Node = null) -> bool:
+	var save_file = FileAccess.open("user://save_game.dat", FileAccess.READ)
+	if save_file == null:
+		push_error("Could not open save file for reading.")
+		return false
+	
 	if satellites_parent == null:
 		satellites_parent = _get_satellites_parent()
 	if main_scene == null:
 		main_scene = get_tree().current_scene
 
-	var err := config.load(SAVE_PATH)
-	if err != OK:
-		push_warning("No save file found (or failed to load): %s" % err)
-		load_completed.emit(false)
-		return false
+	#if err != OK:
+	#	push_warning("No save file found (or failed to load): %s" % err)
+	#	load_completed.emit(false)
+	#	return false
 
 	# --- Global (meta) progress ---
-	Global.spin_speed = config.get_value("global", "spin_speed", Global.spin_speed)
-	Global.energy = config.get_value("global", "energy", Global.energy)
-	Global.time_limit_c = config.get_value("global", "time_limit_c", Global.time_limit_c)
-	Global.time_limit_y = config.get_value("global", "time_limit_y", Global.time_limit_y)
-	Global.time_limit_d = config.get_value("global", "time_limit_d", Global.time_limit_d)
-	Global.quota = config.get_value("global", "quota", Global.quota)
-	Global.upgrade_all = config.get_value("global", "upgrade_all", Global.upgrade_all)
+
+	Global.spin_speed = save_file.get_var()
+	Global.energy = save_file.get_var()
+	Global.time_limit_c = save_file.get_var()
+	Global.time_limit_y = save_file.get_var()
+	Global.time_limit_d = save_file.get_var()
+	Global.quota = save_file.get_var()
+	Global.upgrade_all = save_file.get_var()
 	Global.is_paused = true 
 
 	# --- Workshop / Global Upgrades ---
 	if "upgrades_list" in Global:
-		Global.upgrades_list = config.get_value("upgrades", "purchased", Global.upgrades_list)
+		Global.upgrades_list = save_file.get_var()
 	if "tech_level" in Global:
-		Global.tech_level = config.get_value("upgrades", "tech_level", Global.tech_level)
+		Global.tech_level = save_file.get_var()
 
 	# --- Playtime ---
 	if main_scene:
-		main_scene.TimerDays = config.get_value("timer", "days", 0)
-		main_scene.TimerYears = config.get_value("timer", "years", 0)
-		main_scene.TimerCenturies = config.get_value("timer", "centuries", 0)
+		main_scene.TimerDays = save_file.get_var()
+		main_scene.TimerYears = save_file.get_var()
+		main_scene.TimerCenturies = save_file.get_var()
 
 	# --- Clear any satellites currently in the scene before recreating ---
 	for sat in get_tree().get_nodes_in_group("SatelliteGroup"):
 		sat.queue_free()
 
 	# --- Recreate saved satellites ---
-	var satellite_data: Array = config.get_value("satellites", "list", [])
+	var satellite_data: Array = save_file.get_var()
 	for data in satellite_data:
 		var scene_path: String = data.get("scene_path", "")
 		if scene_path == "" or not ResourceLoader.exists(scene_path):
@@ -116,6 +139,22 @@ func load_game(satellites_parent: Node = null, main_scene: Node = null) -> bool:
 
 		var sat = load(scene_path).instantiate()
 		satellites_parent.add_child(sat)
+		
+		"""
+		print("Load: " + data.get("scene_path", ""))
+		print("Load: " + data.get("satellitename", ""))
+		print("Load: " + data.get("satellitetype", ""))
+		print("Load: " + str(data.get("health", 0.0)))
+		print("Load: " + str(data.get("orbitradius", 0.0)))
+		print("Load: " + str(data.get("facesplanet", false)))
+		print("Load: " + str(data.get("baseangle", PI / 4)))
+		print("Load: " + str(data.get("satenergyprod", 0)))
+		print("Load: " + str(data.get("satenergylaunch", 0)))
+		print("Load: " + str(data.get("satspinprod", 0.0)))
+		print("Load: " + str(data.get("orbitspeed", 0.0)))
+		print("Load: " + str(sat.launchanimation))
+		print("Load: " + str(data.get("upgrade", 0)))
+		"""
 
 		sat.satellitename = data.get("satellitename", "")
 		sat.satellitetype = data.get("satellitetype", "")
@@ -138,7 +177,6 @@ func load_game(satellites_parent: Node = null, main_scene: Node = null) -> bool:
 			sat.orbitradius * sin(sat.baseangle - PI / 2)
 		)
 		
-		# If your satellite script has a function to recalculate graphics or stats after loading upgrades:
 		if sat.has_method("apply_upgrades"):
 			sat.apply_upgrades()
 
