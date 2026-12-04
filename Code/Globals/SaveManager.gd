@@ -8,14 +8,13 @@ const SAVE_PATH := "user://savegame.cfg"
 signal save_completed
 signal load_completed(success: bool)
 
+var config := ConfigFile.new()
 
 func save_game(satellites_parent: Node = null, main_scene: Node = null) -> void:
 	if satellites_parent == null:
 		satellites_parent = _get_satellites_parent()
 	if main_scene == null:
 		main_scene = get_tree().current_scene
-
-	var config := ConfigFile.new()
 
 	# --- Global (meta) progress ---
 	config.set_value("global", "spin_speed", Global.spin_speed)
@@ -75,7 +74,6 @@ func load_game(satellites_parent: Node = null, main_scene: Node = null) -> bool:
 	if main_scene == null:
 		main_scene = get_tree().current_scene
 
-	var config := ConfigFile.new()
 	var err := config.load(SAVE_PATH)
 	if err != OK:
 		push_warning("No save file found (or failed to load): %s" % err)
