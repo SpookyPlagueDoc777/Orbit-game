@@ -111,3 +111,7 @@ func _show_custom_confirm_dialog() -> void:
 
 func _on_music_finished() -> void:
 	music.play()
+
+
+func _on_settings_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/UI/settings_menu_new.tscn")

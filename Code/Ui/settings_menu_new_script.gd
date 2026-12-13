@@ -47,3 +47,7 @@ extends Control
 		#DisplayServer.VSYNC_MAILBOX:
 			#vsync_button.text = "Enabled"
 			#DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/Game/main_menu.tscn")

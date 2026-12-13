@@ -96,6 +96,46 @@ scroll_active = false
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/Button" unique_id=1604833140]
 stream = ExtResource("5_a33jk")
 
+[node name="Settings" type="Button" parent="Spaceeee" unique_id=1509682045]
+anchors_preset = -1
+anchor_left = 0.87900007
+anchor_top = 0.91700006
+anchor_right = 0.87900007
+anchor_bottom = 0.91700006
+offset_left = -73.60809
+offset_top = -15.216064
+offset_right = 73.39191
+offset_bottom = 14.783936
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
+script = ExtResource("3_e0asb")
+metadata/_edit_group_ = true
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Spaceeee/Settings" unique_id=1771899826]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.56
+anchor_top = 0.264
+anchor_right = 0.56
+anchor_bottom = 0.264
+offset_left = -103.32001
+offset_top = -27.92
+offset_right = 96.68
+offset_bottom = 17.080002
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("4_v6ya1")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[center][pulse color=#ffffff freq=1.0 ease=-2.0]Settings[/pulse][/center]"
+scroll_active = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/Settings" unique_id=1622707251]
+stream = ExtResource("5_a33jk")
+
 [node name="Button2" type="Button" parent="Spaceeee" unique_id=1365877552]
 anchors_preset = 8
 anchor_left = 0.5
@@ -181,6 +221,7 @@ autoplay = true
 [node name="sfx" type="AudioStreamPlayer" parent="." unique_id=741858080 groups=["sfx_player"]]
 
 [connection signal="pressed" from="Spaceeee/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Spaceeee/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Spaceeee/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Spaceeee/reset_progress_button" to="." method="_on_reset_progress_button_pressed"]
 [connection signal="finished" from="music" to="." method="_on_music_finished"]
