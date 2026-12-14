@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bv011jc2j3aou"]
 
 [ext_resource type="Theme" uid="uid://dn5wefao8u26i" path="res://Textures/UI/workshop_theme.tres" id="1_lkt5b"]
+[ext_resource type="Texture2D" uid="uid://bkgr66r5sgouv" path="res://Textures/UI/shop box.png" id="2_ow78v"]
 [ext_resource type="Texture2D" uid="uid://45fapg42o33g" path="res://Textures/UI/New ui box.png" id="4_63hau"]
 [ext_resource type="Texture2D" uid="uid://b5sb0aldoffbi" path="res://Textures/UI/UI box GREEN.png" id="5_dlwse"]
 [ext_resource type="Texture2D" uid="uid://nyea60dp2bjt" path="res://Textures/UI/Satellite inc.png" id="6_hdw35"]
@@ -307,11 +308,21 @@ offset_right = 0.06188965
 offset_bottom = 0.1920166
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("4_63hau")
-patch_margin_left = 32
-patch_margin_top = 32
-patch_margin_right = 32
-patch_margin_bottom = 32
+texture = ExtResource("2_ow78v")
+region_rect = Rect2(0, 0, 128, 128)
+patch_margin_left = 8
+patch_margin_top = 26
+patch_margin_right = 29
+patch_margin_bottom = 8
+axis_stretch_vertical = 2
+
+[node name="Label" type="Label" parent="NinePatchRect" unique_id=1506811452]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 5.0
+offset_right = 236.0
+offset_bottom = 18.0
+text = "HHTPS://SATELLITEINCORPORATED/SERVICES/WORKSHOP34939.GALX"
 
 [node name="Visuals" type="Control" parent="." unique_id=784231603]
 layout_mode = 1
@@ -329,8 +340,9 @@ anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -556.6299
+offset_top = 2.0
 offset_right = 556.6299
-offset_bottom = 148.04004
+offset_bottom = 150.04004
 grow_horizontal = 2
 texture = ExtResource("6_hdw35")
 
@@ -354,9 +366,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 428.0
-offset_top = -456.0
+offset_top = -452.0
 offset_right = 556.0
-offset_bottom = -368.0
+offset_bottom = -364.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = ExtResource("4_63hau")
@@ -397,9 +409,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -264.5
-offset_top = -448.0
+offset_top = -445.0
 offset_right = 264.5
-offset_bottom = 3.0
+offset_bottom = -1.0
 grow_horizontal = 2
 grow_vertical = 0
 
