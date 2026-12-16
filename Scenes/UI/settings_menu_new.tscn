@@ -208,6 +208,7 @@ scroll_active = false
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Back" unique_id=662654378]
 stream = ExtResource("5_0wqjk")
+bus = &"SFX"
 
 [connection signal="toggled" from="SettingsContainer/Visuals/VisualScrollContainer/ScrollListVisuals/VHSContainer/VHSSwitch" to="." method="_on_vhs_switch_toggled"]
 [connection signal="pressed" from="SettingsContainer/Visuals/VisualScrollContainer/ScrollListVisuals/VSyncContainer/VsyncButton" to="." method="_on_vsync_button_pressed"]

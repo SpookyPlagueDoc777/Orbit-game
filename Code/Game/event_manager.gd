@@ -12,7 +12,7 @@ enum Phase { IDLE, WARNING, ACTIVE, COOLDOWN }
 const ASTEROID_SCENE = preload("res://Scenes/Game/asteroid.tscn")
 
 @export_category("Probabilita")
-@export var event_chance: float = 0.5 * main_node.timer_years  #% of event chance each tick
+@export var event_chance: float = 1  #% of event chance each tick
 @export var start_year: int = 1  #Events can start only after year 1!
 
 @export_category("Durata fasi (secondi)")             
