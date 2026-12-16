@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bm2k4vw42mba1"]
+
+[ext_resource type="Script" uid="uid://dym3lgi2lwoqo" path="res://Scenes/Autoloads/music_controller.gd" id="1_xm6yn"]
+[ext_resource type="AudioStream" uid="uid://cbnlovy7wnrfs" path="res://Audio/Music/uhag.wav" id="2_v70u7"]
+
+[node name="MusicController" type="Node" unique_id=1281989793]
+script = ExtResource("1_xm6yn")
+
+[node name="music" type="AudioStreamPlayer" parent="." unique_id=1558405088 groups=["music_player"]]
+stream = ExtResource("2_v70u7")
+autoplay = true
+bus = &"Music"

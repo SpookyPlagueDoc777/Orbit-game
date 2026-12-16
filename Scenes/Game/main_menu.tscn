@@ -95,6 +95,7 @@ scroll_active = false
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/Button" unique_id=1604833140]
 stream = ExtResource("5_a33jk")
+bus = &"SFX"
 
 [node name="Settings" type="Button" parent="Spaceeee" unique_id=1509682045]
 anchors_preset = -1
@@ -135,6 +136,7 @@ scroll_active = false
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/Settings" unique_id=1622707251]
 stream = ExtResource("5_a33jk")
+bus = &"SFX"
 
 [node name="Button2" type="Button" parent="Spaceeee" unique_id=1365877552]
 anchors_preset = 8
@@ -174,6 +176,7 @@ scroll_active = false
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/Button2" unique_id=1189979338]
 stream = ExtResource("5_a33jk")
+bus = &"SFX"
 
 [node name="reset_progress_button" type="Button" parent="Spaceeee" unique_id=926091865]
 anchors_preset = 8
@@ -208,17 +211,20 @@ theme_override_constants/outline_size = 20
 theme_override_fonts/normal_font = ExtResource("4_v6ya1")
 theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
-text = "[center][pulse color=#ffffff freq=1.0 ease=-2.0]RESET PROGRESS[/pulse][/center]"
+text = "[center][pulse color=#ffffff freq=1.0 ease=-2.0]New Game[/pulse][/center]"
 scroll_active = false
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Spaceeee/reset_progress_button" unique_id=1156482751]
 stream = ExtResource("5_a33jk")
+bus = &"SFX"
 
 [node name="music" type="AudioStreamPlayer" parent="." unique_id=448421397 groups=["music_player"]]
 stream = ExtResource("7_u7lnc")
 autoplay = true
+bus = &"Music"
 
 [node name="sfx" type="AudioStreamPlayer" parent="." unique_id=741858080 groups=["sfx_player"]]
+bus = &"SFX"
 
 [connection signal="pressed" from="Spaceeee/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Spaceeee/Settings" to="." method="_on_settings_pressed"]

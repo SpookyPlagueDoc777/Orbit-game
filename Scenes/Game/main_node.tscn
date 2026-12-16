@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cbp01vsjbcswu" path="res://Scenes/Game/game_scene.tscn" id="1_y60n4"]
 [ext_resource type="PackedScene" uid="uid://bgsgsmwi7fk7e" path="res://Scenes/UI/settings_menu_new.tscn" id="2_mht2n"]
 [ext_resource type="PackedScene" uid="uid://btisly1528rn5" path="res://Scenes/UI/pause_menu.tscn" id="4_3qm64"]
+[ext_resource type="Script" uid="uid://b4rp6llfmnby2" path="res://Code/Game/event_manager.gd" id="5_event"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bgvvt"]
 shader = ExtResource("1_3qm64")
@@ -37,9 +38,6 @@ shader_parameter/background_color = Color(0.08062599, 0.002795482, 0.22340646, 1
 script = ExtResource("1_jp4ly")
 
 [node name="Timer" type="Timer" parent="." unique_id=445109862]
-autostart = true
-
-[node name="EventsClock" type="Timer" parent="." unique_id=1560402778]
 autostart = true
 
 [node name="Spaceeee" type="CanvasLayer" parent="." unique_id=343197361]
@@ -75,16 +73,37 @@ process_mode = 3
 visible = false
 
 [node name="SFXPlayer" type="AudioStreamPlayer2D" parent="CanvasLayer" unique_id=1295422200 groups=["sfx_player"]]
+bus = &"SFX"
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=941535434 groups=["music_player"]]
+bus = &"Music"
+
+[node name="EventWarning" type="Label" parent="CanvasLayer" unique_id=1722364829]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -250.0
+offset_top = 80.0
+offset_right = 250.0
+offset_bottom = 110.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(1, 0.3, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 24
+text = "ATTENZIONE!"
+horizontal_alignment = 1
 
 [node name="GameScene" parent="." unique_id=1484544398 instance=ExtResource("1_y60n4")]
 z_index = 1
 
 [node name="save_timer_auto" type="Timer" parent="." unique_id=341811244]
 
+[node name="EventManager" type="Node" parent="." unique_id=2018800000]
+script = ExtResource("5_event")
+
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
-[connection signal="timeout" from="EventsClock" to="." method="_on_events_clock_timeout"]
 [connection signal="toggled" from="CanvasLayer/GameUI/PauseButton/PauseButton" to="." method="_on_pause_button_toggled"]
 [connection signal="timeout" from="CanvasLayer/GameUI/GameOver/GameOverTimer" to="." method="_on_game_over_timer_timeout"]
 [connection signal="timeout" from="CanvasLayer/GameUI/GameWon/GameWonTimer" to="." method="_on_game_won_timer_timeout"]
