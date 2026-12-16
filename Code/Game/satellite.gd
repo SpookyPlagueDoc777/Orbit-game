@@ -122,7 +122,7 @@ func launch() -> void:
 	else:
 		orbitspeed = 50.0
 
-	var target_pos := Vector2(orbitradius * cos(baseangle), -orbitradius * sin(baseangle))
+	var target_pos := Vector2(orbitradius * cos(baseangle - PI / 2.0), orbitradius * sin(baseangle - PI / 2.0))
 	var duration := sqrt(orbitradius) * randf_range(0.5, 2.0) / 8.75
 
 	if tween and tween.is_valid():

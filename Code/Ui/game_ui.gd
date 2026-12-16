@@ -197,6 +197,7 @@ func _on_upgrade_all_button_pressed() -> void:
 
 func _on_pause_button_pressed() -> void:
 	SaveManager.save_game()
+	spawn_center_floating_text("Save completed!",  Color(0.0, 0.984, 0.102, 1.0))
 	show_save_notification()
 
 

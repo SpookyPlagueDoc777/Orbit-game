@@ -2,6 +2,7 @@ extends Node
 
 const PAUSE_BUTTON = preload("uid://bvkfsrq12bvn3")
 const PLAY_BUTTON = preload("uid://bmkpnomnr3dfm")
+const FONT = preload("uid://dr3nm75s2psu5")
 
 @onready var energy_amount: Label = $CanvasLayer/GameUI/Energyindicator/VBoxContainer/EnergyAmount
 @onready var timer: Timer = $Timer
@@ -168,11 +169,88 @@ func _on_pause_button_toggled(toggled_on: bool) -> void:
 		pause_button.icon = PAUSE_BUTTON
 	else:
 		pause_button.icon = PLAY_BUTTON
-		SaveManager.save_game()
 
 func _on_save_completed() -> void:
-	if is_instance_valid(game_ui) and game_ui.has_method("show_save_notification"):
-		game_ui.show_save_notification()
+	spawn_center_floating_text("Save completed!",  Color(0.0, 0.984, 0.102, 1.0))
 
 func _on_save_timer_auto_timeout() -> void:
 	SaveManager.save_game()
+	spawn_center_floating_text("Save completed!",  Color(0.0, 0.984, 0.102, 1.0))
+	
+func spawn_floating_text(global_pos: Vector2, text_value: String, color: Color) -> void:
+	var label := Label.new()
+	label.text = text_value
+	label.z_index = 4096
+	
+	if FONT:
+		label.add_theme_font_override("font", FONT)
+		
+	# Slightly larger floating text for satellite popups
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.1, 0.1, 0.1, 1.0))
+	label.add_theme_constant_override("outline_size", 8)
+	
+	var parent_node: Node = get_parent() if get_parent() != null else self
+	parent_node.add_child(label)
+	
+	label.top_level = true
+	label.pivot_offset = label.get_minimum_size() / 2.0
+	label.global_position = global_pos - (label.get_minimum_size() / 2.0) + Vector2(randf_range(-10, 10), randf_range(-10, 10))
+	
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	
+	tween.tween_property(label, "global_position:y", label.global_position.y - 60.0, 0.65)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
+		
+	label.scale = Vector2(0.4, 0.4)
+	tween.tween_property(label, "scale", Vector2(1.4, 1.4), 0.12)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(label, "scale", Vector2.ZERO, 0.35)\
+		.set_delay(0.18)\
+		.set_trans(Tween.TRANS_QUAD)
+		
+	tween.chain().finished.connect(label.queue_free)
+
+func spawn_center_floating_text(text_value: String, color: Color) -> void:
+	var label := Label.new()
+	label.text = text_value
+	label.z_index = 4096
+	
+	if FONT:
+		label.add_theme_font_override("font", FONT)
+		
+	# Slightly larger floating text for center announcements
+	label.add_theme_font_size_override("font_size", 42)
+	label.add_theme_color_override("font_color", color)
+	label.add_theme_color_override("font_outline_color", Color(0.05, 0.05, 0.05, 1.0))
+	label.add_theme_constant_override("outline_size", 12)
+	
+	var parent_node: Node = get_parent() if get_parent() != null else self
+	parent_node.add_child(label)
+	
+	label.top_level = true
+	
+	var viewport_center := get_viewport().get_visible_rect().size / 2.0
+	var label_size := label.get_minimum_size()
+	
+	label.pivot_offset = label_size / 2.0
+	label.global_position = viewport_center - (label_size / 2.0)
+	
+	var tween := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).set_parallel(true)
+	
+	tween.tween_property(label, "global_position:y", label.global_position.y - 70.0, 0.75)\
+		.set_trans(Tween.TRANS_CUBIC)\
+		.set_ease(Tween.EASE_OUT)
+		
+	label.scale = Vector2(0.5, 0.5)
+	tween.tween_property(label, "scale", Vector2(1.3, 1.3), 0.15)\
+		.set_trans(Tween.TRANS_BACK)\
+		.set_ease(Tween.EASE_OUT)
+	tween.chain().tween_property(label, "scale", Vector2.ZERO, 0.4)\
+		.set_delay(0.2)\
+		.set_trans(Tween.TRANS_QUAD)
+		
+	tween.chain().finished.connect(label.queue_free)
