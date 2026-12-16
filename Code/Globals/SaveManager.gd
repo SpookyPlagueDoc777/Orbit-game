@@ -46,7 +46,7 @@ func save_game(satellites_parent: Node = null, main_scene: Node = null) -> void:
 	var satellites: Array = get_tree().get_nodes_in_group("SatelliteGroup")
 	var satellite_data: Array = []
 	for sat in satellites:
-		"""
+		
 		print("Save: " + sat.scene_file_path)
 		print("Save: " + sat.satellitename)
 		print("Save: " + sat.satellitetype)
@@ -60,7 +60,7 @@ func save_game(satellites_parent: Node = null, main_scene: Node = null) -> void:
 		print("Save: " + str(sat.orbitspeed))
 		print("Save: " + str(sat.launchanimation))
 		print("Save: " + str(sat.upgrade))
-		"""
+		
 		
 		satellite_data.append({
 			"scene_path": sat.scene_file_path, 
@@ -140,41 +140,42 @@ func load_game(satellites_parent: Node = null, main_scene: Node = null) -> bool:
 		var sat = load(scene_path).instantiate()
 		satellites_parent.add_child(sat)
 		
-		"""
-		print("Load: " + data.get("scene_path", ""))
-		print("Load: " + data.get("satellitename", ""))
-		print("Load: " + data.get("satellitetype", ""))
-		print("Load: " + str(data.get("health", 0.0)))
-		print("Load: " + str(data.get("orbitradius", 0.0)))
-		print("Load: " + str(data.get("facesplanet", false)))
-		print("Load: " + str(data.get("baseangle", PI / 4)))
-		print("Load: " + str(data.get("satenergyprod", 0)))
-		print("Load: " + str(data.get("satenergylaunch", 0)))
-		print("Load: " + str(data.get("satspinprod", 0.0)))
-		print("Load: " + str(data.get("orbitspeed", 0.0)))
-		print("Load: " + str(sat.launchanimation))
-		print("Load: " + str(data.get("upgrade", 0)))
-		"""
+	
+		print("scene_path: " + data.get("scene_path", ""))
+		print("satellitename: " + data.get("satellitename", ""))
+		print("satellitetype: " + data.get("satellitetype", ""))
+		print("health: " + str(data.get("health", 0.0)))
+		print("orbitradius: " + str(data.get("orbitradius", 0.0)))
+		print("facesplanet: " + str(data.get("facesplanet", false)))
+		print("baseangle: " + str(data.get("baseangle", PI / 4)))
+		print("satenergyprod: " + str(data.get("satenergyprod", 0)))
+		print("satenergylaunch: " + str(data.get("satenergylaunch", 0)))
+		print("satspinprod: " + str(data.get("satspinprod", 0.0)))
+		print("orbitspeed: " + str(data.get("orbitspeed", 0.0)))
+		print("launchanimation: " + str(data.get("launchanimation", false)))
+		print("upgrade: " + str(data.get("upgrade", 0)))
+		
 
 		sat.satellitename = data.get("satellitename", "")
 		sat.satellitetype = data.get("satellitetype", "")
 		sat.health = data.get("health", 0.0)
 		sat.orbitradius = data.get("orbitradius", 0.0)
 		sat.facesplanet = data.get("facesplanet", false)
-		sat.baseangle = data.get("baseangle", PI / 4)
+		sat.baseangle = data.get("baseangle", PI / 4.0)
 		sat.satenergyprod = data.get("satenergyprod", 0)
 		sat.satenergylaunch = data.get("satenergylaunch", 0)
 		sat.satspinprod = data.get("satspinprod", 0.0)
 		sat.orbitspeed = data.get("orbitspeed", 0.0)
+		sat.launchanimation = false
 		sat.upgrade = data.get("upgrade", 0)
 		
 		if "upgrade_level" in sat:
 			sat.upgrade_level = data.get("upgrade_level", 0)
 
-		sat.launchanimation = false
+		
 		sat.position = Vector2(
-			sat.orbitradius * cos(sat.baseangle - PI / 2),
-			sat.orbitradius * sin(sat.baseangle - PI / 2)
+			sat.orbitradius * cos(sat.baseangle - PI / 2.0),
+			sat.orbitradius * sin(sat.baseangle - PI / 2.0)
 		)
 		
 		if sat.has_method("apply_upgrades"):
