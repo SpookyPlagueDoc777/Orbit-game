@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b6mgxfqehnsdt" path="res://Code/Ui/settings_menu_new_script.gd" id="1_4y5ft"]
 [ext_resource type="Script" uid="uid://cobkfh7huajvl" path="res://Code/Ui/CustomClass/keybind_remap_script.gd" id="1_g31rg"]
+[ext_resource type="Script" uid="uid://cpms880jwh8sb" path="res://Code/Ui/button.gd" id="3_rngwn"]
+[ext_resource type="FontFile" uid="uid://dr3nm75s2psu5" path="res://Textures/fonts/m3x6.ttf" id="4_l6hi6"]
+[ext_resource type="AudioStream" uid="uid://nkcnhb6kawop" path="res://Audio/SFX/click.wav" id="5_0wqjk"]
 
 [node name="SettingsMenu" type="Control" unique_id=21338912]
 layout_mode = 3
@@ -181,6 +184,30 @@ offset_bottom = -10.0
 grow_horizontal = 0
 grow_vertical = 0
 text = "Back"
+script = ExtResource("3_rngwn")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Back" unique_id=759804105]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -45.0
+offset_right = 100.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/normal_font = ExtResource("4_l6hi6")
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "[center][pulse color=#ffffff freq=1.0 ease=-2.0]back[/pulse][/center]"
+scroll_active = false
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="Back" unique_id=662654378]
+stream = ExtResource("5_0wqjk")
 
 [connection signal="toggled" from="SettingsContainer/Visuals/VisualScrollContainer/ScrollListVisuals/VHSContainer/VHSSwitch" to="." method="_on_vhs_switch_toggled"]
 [connection signal="pressed" from="SettingsContainer/Visuals/VisualScrollContainer/ScrollListVisuals/VSyncContainer/VsyncButton" to="." method="_on_vsync_button_pressed"]
