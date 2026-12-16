@@ -11,15 +11,15 @@ enum Phase { IDLE, WARNING, ACTIVE, COOLDOWN }
 
 const ASTEROID_SCENE = preload("res://Scenes/Game/asteroid.tscn")
 
-@export_category("Probabilita")
-@export var event_chance: float = 0.5 * main_node.timer_years  #% of event chance each tick
+@export_category("Probability")
+@export var event_chance: float = 0.5  #% of event chance each tick
 @export var start_year: int = 1  #Events can start only after year 1!
 
-@export_category("Durata fasi (secondi)")             
+@export_category("Phase Lenght")
 @export var warning_time: float = 5.0
 @export var active_time: float = 12.0
 @export var cooldown_time: float = 30.0
-@export_category("Pioggia di asteroidi")
+@export_category("ASTEROID RAIN")
 @export var spawn_distance: float = 500.0  #Asteroid birth distance
 @export var spawn_width: float = 280.0  #Width of spawn
 @export var min_spawn_delay: float = 0.3  #Minimum time between different asteroids
@@ -77,6 +77,8 @@ func _process(delta: float) -> void:
 
 #Check each tickfor event
 func check_event() -> void:
+	event_chance = 0.5
+	event_chance = event_chance * main_node.timer_years
 	#No event start before start_year reaches 1 (even if the mult is 0 the year 0 but you just nevah know)
 	if main_node.timer_years < start_year and main_node.timer_centuries == 0:
 		return
