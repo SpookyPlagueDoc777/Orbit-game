@@ -20,17 +20,11 @@ const PLAY_BUTTON = preload("uid://bmkpnomnr3dfm")
 @onready var save_timer_auto: Timer = $save_timer_auto
 @onready var music_player: AudioStreamPlayer = $CanvasLayer/MusicPlayer
 @onready var game_ui: Control = $CanvasLayer/GameUI
-@onready var events_clock: Timer = $EventsClock
 
 var timer_days: int = 0
 var timer_years: int = 0
 var timer_centuries: int = 0
-
-var events: Dictionary = {
-	"Meteor shower" = 0, #insert here code for making the event work, delete the 0
-	"Solar flare" = 0,  #insert here code for making the event work, delete the 0
-	"Large object flyby" = 0  #insert here code for making the event work, delete the 0
-}
+var tmp: float = 1.0
 
 var TimerDays: int:
 	get: return timer_days
@@ -59,17 +53,6 @@ func _process(_delta: float) -> void:
 	if Global.is_paused != timer.paused:
 		timer.paused = Global.is_paused
 
-#events
-	if timer_years == 1:
-		events_clock.start() #starts possibility of having events
-		
-
-func _on_events_clock_timeout() -> void: #set up random chance of having an event
-	var event_chance_roll = randi_range(0, 100) #any of these numbers can be modified
-	if event_chance_roll == 100:
-		pass #call random event from event dictionary
-		#maybe make a nested dictionary with even more events that are meant to be more rare then others
-
 func _animate_energy_label() -> void:
 	var target_val := roundf(Global.energy)
 	if absf(_displayed_energy - target_val) > 0.1:
@@ -93,8 +76,7 @@ func check_timer_limit_reached() -> void:
 		check_quota_reached()
 
 func check_quota_reached() -> void:
-	var tmp = Engine.time_scale
-	Engine.time_scale = 0.3
+	tmp = Engine.time_scale
 	if check_quota():
 		Global.quota = snappedf(randf_range(Global.quota + 0.1, (Global.quota + 0.1) * 3.0), 0.001)
 		game_won.text = "Quota Reached!\nNew Quota: " + str(snappedf(Global.quota, 0.0001))
@@ -125,9 +107,10 @@ func check_quota_reached() -> void:
 		timer_years = 0
 		timer_centuries = 0
 		
-	Engine.time_scale = tmp
+	
 
 func _pop_banner(label_node: Label) -> void:
+	Engine.time_scale = 0.3
 	label_node.visible = true
 	label_node.scale = Vector2.ZERO
 	label_node.modulate.a = 0.0
@@ -149,6 +132,7 @@ func _on_game_over_timer_timeout() -> void:
 	_fade_out_banner(game_over)
 
 func _fade_out_banner(label_node: Label) -> void:
+	Engine.time_scale = tmp
 	var tw := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	tw.tween_property(label_node, "modulate:a", 0.0, 0.3)
 	tw.tween_callback(func(): label_node.visible = false)
