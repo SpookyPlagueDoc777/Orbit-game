@@ -11,13 +11,8 @@ enum Phase { IDLE, WARNING, ACTIVE, COOLDOWN }
 
 const ASTEROID_SCENE = preload("res://Scenes/Game/asteroid.tscn")
 
-<<<<<<< HEAD
 @export_category("Probability")
 @export var event_chance: float = 0.5  #% of event chance each tick
-=======
-@export_category("Probabilita")
-@export var event_chance: float = 1  #% of event chance each tick
->>>>>>> 9d38a999c926b3b553c2b6958224ccf46432e7a8
 @export var start_year: int = 1  #Events can start only after year 1!
 
 @export_category("Phase Lenght")
