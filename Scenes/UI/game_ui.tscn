@@ -9,6 +9,7 @@
 [ext_resource type="Theme" uid="uid://dn5wefao8u26i" path="res://Textures/UI/workshop_theme.tres" id="6_pwiya"]
 [ext_resource type="Texture2D" uid="uid://bm7me184ba2pu" path="res://Textures/UI/fast_forward.png" id="9_bhxso"]
 [ext_resource type="Texture2D" uid="uid://3hx262hts8k5" path="res://Textures/UI/SAVE.png" id="10_sr7wx"]
+[ext_resource type="Texture2D" uid="uid://lseb5yevhf0r" path="res://Textures/UI/Employee animations.png" id="11_0pgsb"]
 [ext_resource type="PackedScene" uid="uid://bv011jc2j3aou" path="res://Scenes/UI/shop_menu.tscn" id="11_3nq5v"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n1yqq"]
@@ -593,6 +594,11 @@ patch_margin_left = 32
 patch_margin_top = 32
 patch_margin_right = 32
 patch_margin_bottom = 32
+
+[node name="EmployeeAnimations" type="Sprite2D" parent="." unique_id=800480954]
+position = Vector2(97, 57)
+scale = Vector2(1, 1.0701754)
+texture = ExtResource("11_0pgsb")
 
 [connection signal="pressed" from="ShopButton/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="save/PauseButton" to="." method="_on_pause_button_pressed"]
